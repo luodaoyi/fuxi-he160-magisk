@@ -1,0 +1,14 @@
+type fuxi_wifi_bdf domain
+type fuxi_wifi_bdf_exec file_type
+typeattribute fuxi_wifi_bdf_exec { exec_type vendor_file_type }
+type_transition ueventd fuxi_wifi_bdf_exec process fuxi_wifi_bdf
+allow ueventd fuxi_wifi_bdf process { transition siginh rlimitinh }
+dontaudit ueventd fuxi_wifi_bdf process noatsecure
+allow ueventd fuxi_wifi_bdf_exec file { getattr open read execute map }
+allow fuxi_wifi_bdf fuxi_wifi_bdf_exec file { entrypoint open read execute getattr map }
+allow fuxi_wifi_bdf ueventd process sigchld
+allow fuxi_wifi_bdf ueventd fd use
+allow fuxi_wifi_bdf ueventd unix_stream_socket { getattr read write }
+allow fuxi_wifi_bdf fuxi_wifi_bdf process getsched
+allow fuxi_wifi_bdf proc dir search
+allow fuxi_wifi_bdf proc_cmdline file { getattr open read }
