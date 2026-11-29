@@ -2,11 +2,11 @@
 
 修复国行小米 13（`2211133C` / `fuxi`）运行 LineageOS 时，连上 5 GHz Wi-Fi 6（160 MHz）后出现的网关超时和断流。
 
-**适用版本**为 `24.0-20261123-NIGHTLY-fuxi`，已用 Magisk 31.1 验证。模块每次开机核对系统版本和 ODM 配置，升级到其他版本后会跳过修复。
+模块使用系统当前的 ODM 配置。如果系统已有对应的板级数据规则，模块会跳过追加。实机验证环境为 `24.0-20261123-NIGHTLY-fuxi` 和 Magisk 31.1。
 
 ## 安装与回退
 
-1. 下载 [v1.1 安装 ZIP](https://github.com/luodaoyi/fuxi-he160-magisk/releases/download/v1.1/fuxi-he160-ueventd-magisk.zip)。
+1. 下载 [最新安装 ZIP](https://github.com/luodaoyi/fuxi-he160-magisk/releases/latest/download/fuxi-he160-ueventd-magisk.zip)。
 2. 打开 **Magisk → 模块 → 从本地安装**，选择下载的 ZIP，然后重启。
 3. 连上原有的 5 GHz 网络测试。需要回退时，在 Magisk 中停用或卸载 **Xiaomi 13 HE160 board data**，然后重启。
 
